@@ -1,0 +1,57 @@
+.activity { margin: 1.6rem 0 0 1.575rem; }
+.activity summary { color: var(--ink); font-weight: 500; }
+.calendar { margin-top: .85rem; font-size: .8rem; color: var(--muted); }
+.calendar-caption, .calendar-key, .legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  flex-wrap: wrap;
+}
+.calendar-caption strong { color: var(--text); font-weight: 500; }
+.calendar-caption select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 0;
+  padding-block: .35rem;
+  cursor: pointer;
+}
+.calendar-scroll { overflow-x: auto; scrollbar-width: thin; }
+.calendar-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, auto);
+  min-width: 37rem;
+  gap: 2px;
+  padding: 2.3rem 2px .4rem;
+}
+.calendar-grid:focus-visible { outline: none; }
+.day { position: relative; cursor: crosshair; aspect-ratio: 1; }
+.day[data-month]::before {
+  content: attr(data-month);
+  position: absolute;
+  bottom: calc(100% + .24rem);
+  font-size: .73rem;
+  pointer-events: none;
+}
+.calendar [data-level] { background: light-dark(#ecedeb, #30312e); border-radius: 2px; }
+.calendar [data-level="1"] { background: light-dark(#a7dfaa, #174d35); }
+.calendar [data-level="2"] { background: light-dark(#5abe77, #247749); }
+.calendar [data-level="3"] { background: light-dark(#258847, #37a45c); }
+.calendar [data-level="4"] { background: light-dark(#176132, #67d680); }
+.calendar .day[data-future] { cursor: default; background: light-dark(#f3f4f2, #252623); }
+.day[data-active] { outline: 1.5px solid var(--ink); outline-offset: 1px; z-index: 1; }
+.calendar-key { font-size: .78rem; margin-top: .25rem; min-height: 1.4rem; }
+.legend { gap: 3px; }
+.legend i { width: .6rem; height: .6rem; }
+.legend i:first-child { margin-left: .18rem; }
+.legend i:last-child { margin-right: .18rem; }
+@media (max-width: 40rem) {
+  .activity { margin-left: 0; }
+  .calendar-grid { min-width: 48rem; gap: 3px; }
+  .calendar-key { align-items: start; }
+}
+@media (max-width: 26rem) {
+  .calendar-key { flex-direction: column; }
+}

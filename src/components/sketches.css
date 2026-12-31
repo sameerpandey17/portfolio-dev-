@@ -1,0 +1,55 @@
+.project-explainer {
+  display: grid;
+  gap: 1.2rem;
+  align-items: center;
+}
+@media (width > 34rem) {
+  .project-explainer:has(.sketch) { grid-template-columns: minmax(0, 1fr) 7.5rem; }
+}
+.sketch {
+  grid-area: 1 / 2;
+  position: relative;
+  width: 100%;
+  color: var(--muted);
+  --accent: light-dark(#157749, #75d7aa);
+}
+.sketch .drawing { display: block; width: 100%; }
+.sketch .accent { stroke: var(--accent); }
+.sketch button { position: absolute; inset: 0; place-items: end; opacity: .55; }
+.sketch .budget { stroke-dasharray: .74 1; }
+.sketch .scanner { opacity: 0; }
+@media (max-width: 34rem) {
+  .project-explainer { grid-template-columns: 1fr; gap: .65rem; }
+  .sketch { grid-area: 1 / 1; width: 6.5rem; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sketch button { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sketch button:is(:hover, :focus-visible) { opacity: 1; }
+  details[open] .scanner { animation: scan-lines 1.1s ease-in-out; }
+  details[open] .stamp { animation: stamp .38s .95s var(--ease) backwards; transform-box: fill-box; transform-origin: center; }
+  details[open] .transfer { animation: transfer .55s ease-out; }
+  details[open] .trace { stroke-dasharray: 1; animation: trace .34s .36s ease-out backwards; }
+  details[open] .step-1 { animation-delay: .62s; }
+  details[open] .step-2 { animation-delay: .88s; }
+  details[open] .curve { animation: trace 1.1s ease-in-out backwards; }
+  details[open] .budget { stroke-dasharray: .74 1; animation: spend 1.2s var(--ease); }
+  details[open] .mesh { animation: mesh 1.1s ease-out; }
+  details[open] .wink {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wink .52s .68s ease-in-out;
+  }
+}
+@keyframes scan-lines {
+  0% { transform: translateY(0); opacity: 0; }
+  12%, 84% { opacity: 1; }
+  100% { transform: translateY(49px); opacity: 0; }
+}
+@keyframes stamp { from { transform: scale(.55); opacity: 0; } }
+@keyframes transfer { from { transform: translateX(-6px); opacity: 0; } }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mesh { 0% { opacity: 0; } 60% { opacity: 1; } }
+@keyframes wink { 45%, 60% { transform: scaleY(.14); } }
+@keyframes spend { from { stroke-dasharray: 0 1; } to { stroke-dasharray: .74 1; } }

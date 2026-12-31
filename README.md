@@ -7,6 +7,8 @@ Personal portfolio built with the Next.js App Router and TypeScript.
 - Edit [src/data/content.ts](src/data/content.ts) for the introduction, projects, education, tools and contact links.
 - Keep the Airflow introduction conversational. [Sameer’s pull requests](https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Asameerpandey17) automatically include new work, so there’s no count or list of individual fixes to maintain.
 - Keep existing project IDs stable for bookmarks. Each entry in `projects` needs a summary, details, stack and repository. Add an optional demo label and URL when available.
+- To give a new project a replayable illustration, register its ID in [ProjectSketch.tsx](src/components/ProjectSketch.tsx). Projects without an illustration use the full text width.
+- GitHub activity covers the public profile by calendar year. Next.js revalidates it every six hours on demand. [activity.ts](src/data/activity.ts) uses the years listed in the [snapshot](src/data/github-snapshot.json), newest first. To add a year, save its [parseCalendar](src/data/calendar.ts) result first in the array and update the snapshot date. The snapshot also serves as a dated fallback if GitHub is unavailable.
 - Replace [public/resume.pdf](public/resume.pdf) in place. The original URL and the alternate résumé route serve the same file. Check the PDF's Portfolio link and review any contact details before publishing.
 
 ## Local review

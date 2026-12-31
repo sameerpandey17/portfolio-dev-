@@ -1,0 +1,16 @@
+.hex-margin { display: none; }
+
+@media screen and (min-width: 58rem) and (forced-colors: none) {
+  .hex-margin {
+    position: fixed;
+    inset-block: 0;
+    width: calc((100% - var(--column)) / 2 - clamp(3rem, 5vw, 5.5rem));
+    display: block;
+    height: 100%;
+    border-color: light-dark(#f0eeee, #272727);
+    border-style: solid;
+    border-width: 0;
+  }
+  .hex-margin.left { left: 0; border-right-width: 1px; }
+  .hex-margin.right { right: 0; border-left-width: 1px; }
+}

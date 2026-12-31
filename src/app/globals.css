@@ -1,4 +1,5 @@
 :root {
+  --column: 41rem;
   color-scheme: light;
   --paper: light-dark(#fff, #161616);
   --ink: light-dark(#1e1e1c, #f5f4ef);
@@ -17,7 +18,7 @@
 * { box-sizing: border-box; }
 html { background: var(--paper); scroll-padding-top: 2rem; overscroll-behavior-y: none; }
 body {
-  width: min(100% - 3rem, 41rem);
+  width: min(100% - 3rem, var(--column));
   margin: 0 auto;
   padding: 0 0 3rem;
   color: var(--text);
@@ -89,7 +90,27 @@ header { position: relative; padding-top: 6.5rem; }
   gap: .3rem 1rem;
 }
 .identity { align-items: flex-start; }
-.identity img { width: 4.75rem; height: 4.75rem; border-radius: 9px; object-fit: cover; object-position: 50% 21%; }
+.portrait { width: 4.75rem; flex: none; aspect-ratio: 1; border-radius: 9px; position: relative; }
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: 50% 21%;
+}
+.portrait-water {
+  position: absolute;
+  inset: 0 auto auto 0;
+  /* Give the right-hand spray room inside the page gutter. */
+  width: calc(100% + clamp(1rem, (100vw - var(--column)) / 2 - 1rem, 3rem));
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.clock { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.location { flex-wrap: wrap; }
 .identity p { margin-top: .22rem; }
 .location, nav, nav a, .reach, .email, .sources, .sources a, .airflow a,
 .inline-link, summary, footer > a {
@@ -167,7 +188,7 @@ footer > a { color: var(--muted); }
   header { padding-top: 4.5rem; }
   .theme { top: 1rem; }
   .identity { gap: .5rem; }
-  .identity img { width: 4rem; height: 4rem; }
+  .portrait { width: 4rem; }
   .identity p, nav { font-size: .875rem; }
   nav { gap: .25rem 1rem; }
   #about { margin-top: 2.6rem; }
@@ -192,7 +213,43 @@ footer > a { color: var(--muted); }
 @media print {
   :root { color-scheme: light !important; }
   button, footer, summary { display: none; }
+  .portrait { display: block; }
+  .portrait-water, .clock, .activity { display: none; }
   header { padding-top: 0; }
   section, #about { margin-top: 2rem; }
   article { break-inside: avoid; }
+}
+
+@property --wave {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .airflow a:is(:hover, :focus-visible, :active) img {
+    animation: pinwheel 850ms cubic-bezier(.28, .08, .12, 1);
+  }
+
+  /* Let the previous theme show through the narrow gap behind the wave. */
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: spread 600ms cubic-bezier(.36, .04, .22, 1) both;
+    mask-image: radial-gradient(circle at var(--impact, center),
+      black calc(var(--wave) - 24px),
+      rgb(0 0 0 / .86) calc(var(--wave) - 16px),
+      black calc(var(--wave) - 9px),
+      rgb(0 0 0 / .38) calc(var(--wave) - 5px),
+      rgb(0 0 0 / .62) calc(var(--wave) - 3px),
+      transparent var(--wave));
+  }
+}
+
+@keyframes pinwheel { to { transform: rotate(1turn); } }
+@keyframes spread {
+  from { --wave: 0px; }
+  to { --wave: var(--wave-end, 160vmax); }
 }
