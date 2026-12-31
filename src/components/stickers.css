@@ -1,5 +1,5 @@
 .stickers {
-  --size: clamp(3.5rem, 8vw, 4.4rem);
+  --size: min(clamp(3.5rem, 7vw, 4.125rem), 17vw);
   height: var(--size);
   margin-top: 3.75rem;
   position: relative;
@@ -22,9 +22,12 @@
   translate: -50% 0;
   transform: translate(var(--x, 0px), var(--y, 0px));
 }
-.sticker:nth-child(1) { --x: calc(var(--size) * -.8); --tilt: -12deg; }
-.sticker:nth-child(2) { --tilt: 4deg; z-index: 2; }
-.sticker:nth-child(3) { --x: calc(var(--size) * .8); --tilt: 11deg; }
+.sticker:nth-child(1) { --x: calc(var(--size) * -2); --tilt: -12deg; }
+.sticker:nth-child(2) { --x: calc(var(--size) * -1.2); --tilt: 4deg; z-index: 2; }
+.sticker:nth-child(3) { --x: calc(var(--size) * -.4); --tilt: 10deg; }
+.sticker:nth-child(4) { --x: calc(var(--size) * .4); --tilt: -7deg; z-index: 2; }
+.sticker:nth-child(5) { --x: calc(var(--size) * 1.2); --tilt: 8deg; }
+.sticker:nth-child(6) { --x: calc(var(--size) * 2); --tilt: -8deg; }
 .sticker-art {
   display: block;
   overflow: hidden;

@@ -83,7 +83,7 @@ export function attachStickers(row: HTMLDivElement) {
     layer = 2;
     measure();
     for (const [i, item] of items.entries()) {
-      item.x = (i - 1) * size * .8;
+      item.x = (i - (items.length - 1) / 2) * size * .8;
       item.y = item.vx = item.vy = item.spin = 0;
       item.button.style.zIndex = "";
       delete item.button.dataset.grabbed;
@@ -97,7 +97,7 @@ export function attachStickers(row: HTMLDivElement) {
   // for each sticker without playing out the collisions.
   function settle() {
     const sorted = [...items].sort((a, b) => a.x - b.x);
-    const gap = Math.min(size * .8, limit);
+    const gap = Math.min(size * .8, 2 * limit / (items.length - 1));
     let left = -limit;
     for (const [i, item] of sorted.entries()) {
       item.x = clamp(item.x, left, limit - gap * (sorted.length - 1 - i));
@@ -110,7 +110,7 @@ export function attachStickers(row: HTMLDivElement) {
   function step(dt: number) {
     for (const item of items) {
       if (item === drag?.item) continue;
-      item.vy += 1900 * dt;
+      item.vy += (item.button.dataset.design === "plane" ? 1150 : 1900) * dt;
       item.x += item.vx * dt;
       item.y += item.vy * dt;
     }
@@ -131,7 +131,8 @@ export function attachStickers(row: HTMLDivElement) {
       }
       if (item.y >= 0) {
         item.y = 0;
-        item.vy = item.vy > 85 ? -item.vy * .38 : 0;
+        const bounce = item.button.dataset.design === "carrot" ? .57 : .38;
+        item.vy = item.vy > 85 ? -item.vy * bounce : 0;
       }
       const grounded = item.y === 0 && item.vy === 0;
       item.vx *= Math.exp(-(grounded ? 6 : .72) * dt);
@@ -189,8 +190,15 @@ export function attachStickers(row: HTMLDivElement) {
 
   function toss(item: Sticker, direction: number) {
     raise(item);
-    item.vx = direction * 340;
-    item.vy = -550;
+    const design = item.button.dataset.design;
+    item.vx = direction * (design === "plane" ? 535 : 340);
+    item.vy = design === "carrot" ? -665 : -550;
+    if (design === "camera" && !reduced.matches) {
+      item.button.querySelector("img")?.animate(
+        [{ filter: "brightness(1)" }, { filter: "brightness(1.8)" }, { filter: "brightness(1)" }],
+        { duration: 260 }
+      );
+    }
     if (reduced.matches) item.x = clamp(item.x + (direction || 1) * size, -limit, limit);
     run();
   }
