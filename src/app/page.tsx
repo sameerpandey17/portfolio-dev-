@@ -5,6 +5,7 @@ import { CopyEmail, ThemeButton, Portrait, LocalTime } from "@/components/Contro
 import { Activity } from "@/components/Activity";
 import { ProjectSketch } from "@/components/ProjectSketch";
 import { HexMargins } from "@/components/HexMargins";
+import { Stickers } from "@/components/Stickers";
 import { getActivity } from "@/data/activity";
 import { profile, airflow, projects, education, award, skills } from "@/data/content";
 
@@ -144,6 +145,7 @@ export default function Home() {
           </dl>
         </section>
       </main>
+      <Stickers />
       <footer id="contact">
         <Email />
         <a href="#hero"><span>Back to top</span> <ArrowUp size={15} /></a>
