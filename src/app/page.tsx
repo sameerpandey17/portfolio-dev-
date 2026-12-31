@@ -1,46 +1,139 @@
-import SmoothScroll from "@/components/SmoothScroll";
-import ScrollProgress from "@/components/ScrollProgress";
-import CustomCursor from "@/components/CustomCursor";
-import StickyIdentityNav from "@/components/StickyIdentityNav";
-import Hero from "@/components/Hero";
-import WorkTransition from "@/components/WorkTransition";
-import Work from "@/components/Work";
-import Stack from "@/components/Stack";
-import Contact from "@/components/Contact";
+import Image from "next/image";
+import { ArrowUp, ArrowUpRight, ChevronDown, FileText, MapPin } from "lucide-react";
+import { siGithub, siX } from "simple-icons";
+import { CopyEmail, ThemeButton } from "@/components/Controls";
+import { profile, airflow, projects, education, award, skills } from "@/data/content";
+
+function Email() {
+  return (
+    <span className="email">
+      <a href={"mailto:" + profile.email}><span>{profile.email}</span></a>
+      <CopyEmail email={profile.email} />
+    </span>
+  );
+}
+
+function Profile() {
+  return (
+    <header id="hero">
+      <ThemeButton />
+      <div className="identity">
+        <div>
+          <h1>{profile.name}</h1>
+          <p>{profile.focus}</p>
+          <p className="location"><MapPin size={14} />{profile.location}</p>
+        </div>
+        <Image src={profile.photo} alt={profile.name} width={76} height={76} preload />
+      </div>
+      <nav aria-label="Résumé and profiles">
+        <a href={profile.resume}><FileText size={16} /><span>Résumé</span></a>
+        <a href={profile.github}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siGithub.path} /></svg><span>GitHub</span>
+        </a>
+        <a href={profile.linkedin}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="1" y="1" width="22" height="22" rx="2" />
+            <circle cx="6.5" cy="6.5" r="1.8" fill="var(--paper)" />
+            <path fill="var(--paper)" d="M5 10h3v9H5zm5 0h3v1.2c.7-1 1.7-1.5 3.1-1.5 2.7 0 3.5 1.7 3.5 4.5V19h-3v-4.7c0-1.4-.4-2-1.6-2-1.3 0-2 .9-2 2.3V19h-3z" />
+          </svg><span>LinkedIn</span>
+        </a>
+        <a href={profile.twitter} aria-label="X (Twitter)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siX.path} /></svg>
+        </a>
+      </nav>
+      <div id="about">
+        <p>{profile.intro}</p>
+        <div className="reach"><span>You can reach me at</span> <Email /></div>
+      </div>
+    </header>
+  );
+}
+
+function OpenSource() {
+  return (
+    <section id="open-source">
+      <h2>Open source</h2>
+      <article>
+        <h3 className="airflow">
+          <a href={airflow.repo}><Image src="/airflow.svg" width={18} height={18} alt="" /><span>Apache Airflow</span></a>
+        </h3>
+        <div className="contributions">
+          <div className="line"><span>Contributor</span><span>{airflow.since} – present</span></div>
+          <p>{airflow.summary}</p>
+          <a className="inline-link" href={airflow.pullRequests}>
+            <span>View my work</span> <ArrowUpRight size={14} />
+          </a>
+        </div>
+      </article>
+    </section>
+  );
+}
+
+function Projects() {
+  return (
+    <section id="work">
+      <h2 id="projects">Selected projects</h2>
+      {projects.map(({ id, repo, name, slogan, demo, summary, details, stack }) => (
+        <article id={"project-" + id} key={id}>
+          <h3>
+            {name}{slogan && <>: <span className="project-slogan">{slogan}</span></>}
+          </h3>
+          <p>{summary}</p>
+          <details>
+            <summary aria-label={"Details for " + name}>
+              <span>Details</span> <ChevronDown size={14} />
+            </summary>
+            <div className="project-details">
+              <p>{details}</p>
+              <p className="stack"><strong>Stack</strong> {stack.join(", ")}</p>
+              <div className="sources">
+                <a href={profile.github + "/" + repo} aria-label={name + " on GitHub"}>
+                  <span>GitHub</span> <ArrowUpRight size={14} />
+                </a>
+                {demo && (
+                  <a href={demo.url} aria-label={demo.label + " for " + name}>
+                    <span>{demo.label}</span> <ArrowUpRight size={14} />
+                  </a>
+                )}
+              </div>
+            </div>
+          </details>
+        </article>
+      ))}
+    </section>
+  );
+}
 
 export default function Home() {
   return (
     <>
-      {/* Motion & Scroll Utilities */}
-      <SmoothScroll />
-      <ScrollProgress />
-      <CustomCursor />
-
-      {/* Sticky Identity Nav (Scrolled Desktop & Mobile) */}
-      <StickyIdentityNav />
-
-      {/* Main Semantic Landmark with full-length drafting grid */}
-      <main id="main-content" className="relative z-10 overflow-hidden bg-[var(--bg,#0B0C0B)]">
-        {/* Full-page continuous blueprint drafting grid */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.014) 1px, transparent 1px)," +
-              "linear-gradient(90deg, rgba(255,255,255,0.014) 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-          }}
-        />
-
-        <div className="relative z-10">
-          <Hero />
-          <WorkTransition />
-          <Work />
-          <Stack />
-          <Contact />
-        </div>
+      <Profile />
+      <main id="main-content">
+        <OpenSource />
+        <Projects />
+        <section id="achievements">
+          <h2>Recognition</h2>
+          <div className="line"><h3>{award.name}</h3><span>{award.date}</span></div>
+          <p>{award.summary}</p>
+        </section>
+        <section id="education">
+          <h2>Education</h2>
+          <div className="line"><h3>{education.school}</h3><span>{education.dates}</span></div>
+          <p>{education.degree}<br />{education.grade}</p>
+        </section>
+        <section id="stack">
+          <h2 id="skills">Tools I use</h2>
+          <dl className="skills">
+            {skills.map(({ area, tools }) => (
+              <div key={area}><dt>{area}</dt><dd>{tools}</dd></div>
+            ))}
+          </dl>
+        </section>
       </main>
+      <footer id="contact">
+        <Email />
+        <a href="#hero"><span>Back to top</span> <ArrowUp size={15} /></a>
+      </footer>
     </>
   );
 }

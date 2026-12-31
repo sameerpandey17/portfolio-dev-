@@ -1,144 +1,43 @@
-import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
-import { IBM_Plex_Mono } from "next/font/google";
+import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
+import { profile } from "@/data/content";
 import "./globals.css";
-import { PERSONAL } from "@/data/content";
 
-const ysabeauInfant = localFont({
-  src: [
-    {
-      path: "../fonts/YsabeauInfant-Variable.woff2",
-      style: "normal",
-    },
-    {
-      path: "../fonts/YsabeauInfant-Italic-Variable.woff2",
-      style: "italic",
-    },
-  ],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const ysabeau = localFont({
-  src: [
-    {
-      path: "../fonts/Ysabeau-Variable.woff2",
-      style: "normal",
-    },
-    {
-      path: "../fonts/Ysabeau-Italic-Variable.woff2",
-      style: "italic",
-    },
-  ],
-  variable: "--font-ui",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["300", "400", "500"],
-  display: "swap",
-});
-
-export const viewport: Viewport = {
-  themeColor: "#0B0C0B",
-  colorScheme: "dark",
-  width: "device-width",
-  initialScale: 1,
-};
-
+const title = profile.name + " | " + profile.focus;
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sameerpandey.dev"),
-  title: `${PERSONAL.name} | ${PERSONAL.role}`,
-  description: `${PERSONAL.positioning} Second-year AI & Data Science student at DYPIT Pune targeting Python Backend & AI internships.`,
-  keywords: [
-    "Sameer Pandey",
-    "Python Backend",
-    "AI Engineer",
-    "FastAPI",
-    "Redis Pub/Sub",
-    "LangGraph",
-    "WebSockets",
-    "OpenEnv",
-    "Reinforcement Learning",
-    "Pune",
-    "Backend Internship",
-  ],
-  authors: [{ name: PERSONAL.name, url: PERSONAL.github }],
-  creator: PERSONAL.name,
-  openGraph: {
-    title: `${PERSONAL.name} | ${PERSONAL.role}`,
-    description: PERSONAL.positioning,
-    url: "https://sameerpandey.dev",
-    siteName: PERSONAL.name,
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${PERSONAL.name} | ${PERSONAL.role}`,
-    description: PERSONAL.positioning,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  metadataBase: new URL(profile.site),
+  title,
+  description: profile.intro,
+  alternates: { canonical: "/" },
+  openGraph: { title, url: profile.site, description: profile.intro, type: "profile" },
+  twitter: { card: "summary_large_image", title, description: profile.intro },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const personJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: PERSONAL.name,
-    jobTitle: PERSONAL.role,
-    description: PERSONAL.positioning,
-    url: "https://sameerpandey.dev",
-    sameAs: [PERSONAL.github, PERSONAL.linkedin],
-    email: PERSONAL.email,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Pune",
-      addressRegion: "Maharashtra",
-      addressCountry: "IN",
-    },
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "D.Y. Patil Institute of Technology, Pune",
-    },
-    knowsAbout: [
-      "Python",
-      "FastAPI",
-      "Redis",
-      "LangGraph",
-      "WebSockets",
-      "Docker",
-      "PostgreSQL",
-      "Reinforcement Learning",
-    ],
-  };
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: profile.site,
+  email: profile.email,
+  sameAs: [profile.github, profile.linkedin, profile.twitter],
+  description: profile.intro,
+};
 
+// Set the saved preference before paint. CSS handles the system default.
+const themeInit = `try {
+  const theme = localStorage.getItem('theme');
+  if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+} catch {}`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`dark ${ysabeauInfant.variable} ${ysabeau.variable} ${ibmPlexMono.variable}`}
-    >
+    <html lang="en" data-scroll-behavior="smooth" className={GeistSans.className} suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       </head>
       <body>
-        <a href="#main-content" className="skip-to-content">
-          Skip to main content
-        </a>
-        <div className="grain-overlay" aria-hidden="true" />
-        <div className="vignette-overlay" aria-hidden="true" />
+        <a href="#main-content" className="skip">Skip to main content</a>
         {children}
       </body>
     </html>

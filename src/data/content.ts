@@ -1,411 +1,96 @@
-// ============================================================
-// PORTFOLIO CONTENT: SINGLE SOURCE OF TRUTH
-// All facts, dates, links & technical descriptions
-// ============================================================
-
-export interface PersonalInfo {
-  name: string;
-  role: string;
-  location: string;
-  timezone: string;
-  timeZoneId: string;
-  status: string;
-  positioning: string;
-  email: string;
-  github: string;
-  linkedin: string;
-  twitter: string;
-  resumeUrl: string;
-  avatarUrl: string;
-}
-
-export const PERSONAL: PersonalInfo = {
+export const profile = {
   name: "Sameer Pandey",
-  role: "AI & Backend Developer · Student",
+  focus: "AI and backend",
   location: "Pune, India",
-  timezone: "IST (UTC+5:30)",
-  timeZoneId: "Asia/Kolkata",
-  status: "Open to internships",
-  positioning:
-    "2nd-year B.E. student in Artificial Intelligence & Data Science at DYPIT Pune. Building clean backend APIs, AI agent workflows, and web applications with Python, FastAPI, and React.",
+  site: "https://sameerpandeyportfolio.vercel.app",
   email: "sameerpandey17nov@gmail.com",
   github: "https://github.com/sameerpandey17",
   linkedin: "https://www.linkedin.com/in/sameer-pandey17/",
   twitter: "https://x.com/strangesam17",
-  resumeUrl: "/resume.pdf",
-  avatarUrl: "/sameer-hd.jpg",
+  resume: "/resume.pdf",
+  photo: "/sameer-hd.jpg",
+  intro: "I’m a second-year AI and Data Science student at DYPIT Pune. My recent projects explore AI agents and reinforcement learning. I’m looking for an AI internship.",
 };
 
-export interface ProjectStory {
-  problem: string;
-  decision: string;
-  result: string;
-}
+export const airflow = {
+  since: "Nov 2026",
+  repo: "https://github.com/apache/airflow",
+  summary: "I’m a regular contributor to Apache Airflow, where I work with maintainers on bug fixes and new features. I also review other contributors’ code, and many of my pull requests have been merged.",
+  pullRequests: "https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Asameerpandey17",
+};
 
-export interface Project {
+type Project = {
   id: string;
-  title: string;
-  year: string;
-  outcome: string;
-  roleSentence: string;
-  tags: string[];
-  story: ProjectStory;
-  architectureSvgType: "visionlink" | "aivoa" | "calorupee" | "nutrisync";
-  githubUrl: string;
-  liveUrl: string | null;
-  featured: boolean;
-  benchmarkNote?: string;
-}
+  name: string;
+  slogan?: string;
+  repo: string;
+  summary: string;
+  details: string;
+  stack: string[];
+  demo?: { label: string; url: string };
+};
 
-export const PROJECTS: Project[] = [
+export const projects: Project[] = [
   {
-    id: "visionlink",
-    title: "VisionLink",
-    year: "2026",
-    outcome:
-      "Real-time emotion detection over WebSockets: separates MediaPipe processing from the FastAPI server.",
-    roleSentence:
-      "Built the multiprocessing worker pipeline, Redis Pub/Sub message broker, and WebSocket stream.",
-    tags: ["FastAPI", "Redis Pub/Sub", "MediaPipe", "WebSockets", "PostgreSQL", "Nginx"],
-    story: {
-      problem:
-        "Running MediaPipe's landmark detection directly inside FastAPI's async event loop caused CPU starvation. Every frame stalled concurrent network connections, causing socket timeouts and jitter.",
-      decision:
-        "Offloaded model inference to dedicated worker processes. Redis Pub/Sub serves as the high-throughput message bus: inference workers publish landmark coordinates while FastAPI WebSocket subscribers broadcast frames to connected clients.",
-      result:
-        "Separated CPU-bound compute from I/O-bound networking. Concurrent WebSocket clients receive frame coordinates with non-blocking event loops, with session persistence in PostgreSQL and Nginx handling reverse proxying.",
-    },
-    architectureSvgType: "visionlink",
-    githubUrl: "https://github.com/sameerpandey17/VisionLink",
-    liveUrl: null,
-    featured: true,
-    benchmarkNote: "Decoupled pipeline keeps WebSocket connections responsive and free of event-loop stalls.",
+    id: "nightbreach",
+    name: "NightBreach",
+    slogan: "Hack yourself at night before someone else does.",
+    repo: "NightBreach",
+    summary: "NightBreach runs unattended overnight, reviewing the entire codebase or just the day’s changes. By morning, a summary of potential security issues is waiting in the team’s Slack or Discord channel.",
+    details: "AI agents read related code across the repository to understand how a change in one file affects another. NightBreach checks each finding against the source code to filter out false alarms. If a review is interrupted, it resumes from the last checkpoint. Teams can read the full report in a browser or save it as Markdown.",
+    stack: ["TypeScript", "Node.js", "LLMs", "RAG", "GitHub Actions"],
+    demo: { label: "Watch demo", url: "https://youtu.be/k2PLAhPTY6o" },
   },
   {
     id: "aivoa",
-    title: "AIVOA",
-    year: "2026",
-    outcome:
-      "AI-powered deviation intake copilot using LangGraph with automated provider failover.",
-    roleSentence:
-      "Built the LangGraph workflow, document extraction pipeline, and React frontend.",
-    tags: ["LangGraph", "Groq", "FastAPI", "React", "Docker Compose", "PostgreSQL"],
-    story: {
-      problem:
-        "Single-LLM voice assistants stutter or disconnect entirely when API providers experience rate limits, latency spikes, or intermittent outages, breaking live conversation.",
-      decision:
-        "Built a stateful LangGraph supervisor graph that delegates to specialized sub-agents (memory, knowledge retrieval, and tool execution). Configured automated conditional failover routes: if primary inference drops, the graph transitions to the fallback model pool within the active turn.",
-      result:
-        "Zero-drop conversation resilience during provider failures. Graph-based state machine allows adding domain-specific agents as modular nodes without refactoring core routing.",
-    },
-    architectureSvgType: "aivoa",
-    githubUrl: "https://github.com/sameerpandey17/deviation-bot",
-    liveUrl: null,
-    featured: true,
-    benchmarkNote: "Automatic fallback to secondary LLM pool keeps sessions running if a provider drops.",
-  },
-  {
-    id: "calorupee",
-    title: "CaloRupee",
-    year: "2026",
-    outcome:
-      "Budget meal planner generating Indian meal plans within tight daily rupee limits.",
-    roleSentence:
-      "Built the full-stack FastAPI & React app with dual-AI failover and nutrition tracking.",
-    tags: ["Python", "FastAPI", "Dual-LLM Failover", "Nutrition API", "Pydantic"],
-    story: {
-      problem:
-        "Commercial nutrition planners assume Western food datasets and high budgets (₹800+/day). Standard LLM generation hallucinated impossible caloric density and ignored local price realities for Indian students.",
-      decision:
-        "Created an optimization pipeline where dual LLMs propose Indian ingredient combinations under hard daily spending caps (e.g. ₹80–₹120/day). Every macro proposal is strictly parsed by Pydantic and verified against authentic food composition APIs before presentation.",
-      result:
-        "Eliminated macro hallucinations and delivered actionable, budget-constrained diet regimes. Automatic fallback between primary and secondary LLM APIs ensures request completion without client-side retries.",
-    },
-    architectureSvgType: "calorupee",
-    githubUrl: "https://github.com/sameerpandey17/CaloRupee",
-    liveUrl: null,
-    featured: false,
-    benchmarkNote: "Pydantic validation and food database verification prevent unrealistic calorie estimates.",
+    name: "AIVOA",
+    repo: "deviation-bot",
+    summary: "When a batch falls outside its specifications, pharmaceutical quality teams have to piece together what happened. AIVOA uses AI to draft a deviation report from shift notes, emails and scanned forms. It flags missing information and lets reviewers check each suggested change before saving.",
+    details: "If a reactor exceeds its temperature limit, an operator can upload the temperature report and answer follow-up questions in chat. AIVOA explains its risk assessment and shows the original and revised values side by side. The workflow was tested on 14 industry PDFs.",
+    stack: ["Python", "FastAPI", "LangGraph", "Groq", "Pydantic", "React", "PostgreSQL"],
   },
   {
     id: "nutrisync",
-    title: "NutriSync",
-    year: "2026",
-    outcome:
-      "Reinforcement Learning environment in OpenAI Gym for sequential meal planning with shaped rewards. Deployed on Hugging Face with an interactive Gradio UI.",
-    roleSentence:
-      "Created the OpenAI Gym environment, 50-ingredient Indian food dataset, and deployed an interactive Gradio UI on Hugging Face.",
-    tags: ["OpenAI Gym", "Reinforcement Learning", "Python", "Gradio", "Hugging Face", "OpenEnv"],
-    story: {
-      problem:
-        "A naive reward function that only maximized caloric and protein totals triggered rapid reward hacking: the agent converged on consuming pure cooking oil and sugar at every step: mathematically optimal, practically useless.",
-      decision:
-        "Redesigned the objective function with multi-factor reward shaping: added a diversity penalty, micronutrient requirement floors, satiety decay, and a monotony penalty. Built an interactive Gradio visualizer to audit policy evolution over training episodes.",
-      result:
-        "The agent converged to healthy, culturally realistic meal sequences. Deployed on Hugging Face with an interactive Gradio UI so anyone can test and interact with policy trajectories in real time.",
-    },
-    architectureSvgType: "nutrisync",
-    githubUrl: "https://github.com/sameerpandey17/nutrisync-openenv",
-    liveUrl: null,
-    featured: false,
-    benchmarkNote: "Deployed on Hugging Face with an interactive Gradio UI and 50-ingredient Indian food dataset.",
+    name: "NutriSync",
+    repo: "nutrisync-openenv",
+    summary: "An early meal-planning agent found it could hit its calorie target with oil and sugar. NutriSync is a reinforcement learning environment for testing how agents adapt when they also have to meet a protein goal, vary their meals and stay within a daily budget.",
+    details: "The agent chooses four meals in sequence. Spending too much on breakfast leaves fewer options for dinner. Across three difficulty levels, the interactive demo shows how each decision changes the agent’s score, the money left and the ingredients it can choose next.",
+    stack: ["Python", "OpenEnv", "FastAPI", "Gradio"],
+    demo: { label: "Hugging Face", url: "https://huggingface.co/spaces/strangesam17/nutrisync-v2" },
+  },
+  {
+    id: "visionlink",
+    name: "VisionLink",
+    repo: "VisionLink",
+    summary: "VisionLink lets several people follow facial expressions from a single live webcam feed. A wink appears as an emoji on every connected dashboard. The server analyzes each frame once, so adding a viewer doesn’t mean running the same computer vision model again.",
+    details: "MediaPipe tracks points around the eyes and mouth. VisionLink compares the distances between them to recognize expressions as the person moves closer to the camera. Redis and WebSockets deliver the results to each browser, and PostgreSQL stores a history of detections.",
+    stack: ["Python", "MediaPipe", "FastAPI", "Redis Pub/Sub", "WebSockets", "PostgreSQL", "Docker"],
+  },
+  {
+    id: "calorupee",
+    name: "CaloRupee",
+    repo: "CaloRupee",
+    summary: "A meal plan can meet every nutrition goal and still cost more than a student can afford. CaloRupee uses AI to build a personalized meal plan around a daily budget in rupees, dietary preferences and ingredients already at home. It estimates the cost, calories and protein for each meal.",
+    details: "A student in Pune with ₹300 for the day can start with rice, chicken and spinach already in the kitchen. As they log meals, the dashboard tracks what they’ve spent and how close they are to their calorie and protein goals. About 30 people used CaloRupee over six weeks.",
+    stack: ["Python", "FastAPI", "SQLAlchemy", "Gemini", "Groq"],
   },
 ];
 
-export interface TimelineEntry {
-  period: string;
-  title: string;
-  roleOrOrg: string;
-  description: string;
-  badge?: string;
-}
+export const education = {
+  school: "Dr. D. Y. Patil Institute of Technology, Pune",
+  degree: "B.E. in Artificial Intelligence and Data Science",
+  dates: "2025 – 2029",
+  grade: "First-year CGPA 8.71/10",
+};
 
-export const TIMELINE: TimelineEntry[] = [
-  {
-    period: "2025 – Present",
-    title: "B.E. in Artificial Intelligence & Data Science",
-    roleOrOrg: "Dr. D. Y. Patil Institute of Technology (DYPIT), Pune",
-    description:
-      "Second Year student | CGPA: 8.71 / 10.0. Core coursework: Data Structures & Algorithms, Database Systems, Computer Networks, Operating Systems, Artificial Intelligence.",
-    badge: "Academic",
-  },
-  {
-    period: "March 2026",
-    title: "1st Place Winner: 3-Hour Impromptu Hackathon",
-    roleOrOrg: "Campus Hackathon",
-    description:
-      "Won first place by independently building a full-stack college canteen pre-ordering system with real-time menu updates, admin workflows, and payment gateway integration.",
-    badge: "1st Place",
-  },
-  {
-    period: "2026",
-    title: "Built VisionLink & AIVOA",
-    roleOrOrg: "Real-Time Systems & AI Workflows",
-    description:
-      "Built VisionLink for real-time webcam emotion detection over WebSockets using FastAPI and MediaPipe. Developed AIVOA, an AI-powered deviation intake assistant using LangGraph, Groq, and React.",
-    badge: "Projects",
-  },
-  {
-    period: "2026",
-    title: "Created NutriSync RL & CaloRupee",
-    roleOrOrg: "Reinforcement Learning & Full-Stack",
-    description:
-      "Created NutriSync, an OpenAI Gym environment with shaped rewards for sequential meal planning, and CaloRupee, an AI budget meal planner with dual-provider failover.",
-    badge: "Projects",
-  },
-  {
-    period: "Ongoing",
-    title: "Seeking Backend & AI Engineering Internships",
-    roleOrOrg: "Pune, India · Open to Remote & Onsite",
-    description:
-      "Actively practicing core DSA, building with FastAPI and PostgreSQL, and exploring practical agent workflows.",
-    badge: "Available Now",
-  },
-];
+export const award = {
+  name: "First place, Impromptu Hackathon",
+  date: "Mar 2026",
+  summary: "A college canteen ordering app built in three hours, with live menu updates, online payments and an admin dashboard.",
+};
 
-export type SkillLevel = "daily" | "project" | "learning";
-export type SkillCategoryType = "backend" | "ai" | "tooling";
-
-export interface SkillItemData {
-  name: string;
-  descriptor: string;
-  icon: string;
-  level: SkillLevel;
-  projects: string[];
-  category: SkillCategoryType;
-}
-
-export interface CapabilityCategoryInfo {
-  number: string;
-  key: SkillCategoryType;
-  title: string;
-  tagline: string;
-  shortDesc: string;
-}
-
-export const CORE_STACK_ITEMS = [
-  "Python",
-  "TypeScript",
-  "JavaScript",
-  "React / Next.js",
-  "FastAPI",
-  "PostgreSQL",
-  "LangGraph",
-  "Git",
-];
-
-export const CAPABILITY_CATEGORIES: CapabilityCategoryInfo[] = [
-  {
-    number: "01",
-    key: "backend",
-    title: "Backend Systems",
-    tagline: "APIS / DATABASES / INFRASTRUCTURE",
-    shortDesc: "APIs, relational databases, and server pipelines.",
-  },
-  {
-    number: "02",
-    key: "ai",
-    title: "AI & Agent Systems",
-    tagline: "LLMS / AGENTS / REINFORCEMENT LEARNING",
-    shortDesc: "Agent workflows, LLM integrations, and simulation environments.",
-  },
-  {
-    number: "03",
-    key: "tooling",
-    title: "Product & Tooling",
-    tagline: "FRONTEND / DEVOPS / WORKFLOW",
-    shortDesc: "Frontend interfaces, container setups, and developer workflow.",
-  },
-];
-
-export const SKILLS_DATA: SkillItemData[] = [
-  // ── 01: Backend Systems (6 items) ──
-  {
-    name: "Python",
-    descriptor: "Core language & scripting",
-    icon: "python",
-    level: "daily",
-    projects: ["Everywhere"],
-    category: "backend",
-  },
-  {
-    name: "FastAPI",
-    descriptor: "Async APIs & WebSockets",
-    icon: "fastapi",
-    level: "daily",
-    projects: ["VisionLink", "AIVOA"],
-    category: "backend",
-  },
-  {
-    name: "PostgreSQL",
-    descriptor: "Relational schema & indexes",
-    icon: "postgresql",
-    level: "project",
-    projects: ["VisionLink", "AIVOA"],
-    category: "backend",
-  },
-  {
-    name: "SQLAlchemy",
-    descriptor: "Async ORM & sessions",
-    icon: "sqlalchemy",
-    level: "project",
-    projects: ["AIVOA", "NutriSync"],
-    category: "backend",
-  },
-  {
-    name: "Redis",
-    descriptor: "Caching & basic pub/sub",
-    icon: "redis",
-    level: "learning",
-    projects: ["VisionLink"],
-    category: "backend",
-  },
-  {
-    name: "Nginx",
-    descriptor: "Reverse proxy & routing",
-    icon: "nginx",
-    level: "learning",
-    projects: ["VisionLink"],
-    category: "backend",
-  },
-
-  // ── 02: AI & Agent Systems (6 items) ──
-  {
-    name: "LangGraph",
-    descriptor: "Stateful agent workflows",
-    icon: "langgraph",
-    level: "project",
-    projects: ["AIVOA"],
-    category: "ai",
-  },
-  {
-    name: "LLM APIs",
-    descriptor: "Groq & OpenAI structured outputs",
-    icon: "llm apis",
-    level: "project",
-    projects: ["AIVOA", "CaloRupee"],
-    category: "ai",
-  },
-  {
-    name: "MediaPipe",
-    descriptor: "Real-time pose & landmark inference",
-    icon: "mediapipe",
-    level: "project",
-    projects: ["VisionLink"],
-    category: "ai",
-  },
-  {
-    name: "Reinforcement Learning",
-    descriptor: "Gym step loops & policy concepts",
-    icon: "reinforcement learning",
-    level: "learning",
-    projects: ["NutriSync"],
-    category: "ai",
-  },
-  {
-    name: "Reward Shaping",
-    descriptor: "Custom rewards & penalty constraints",
-    icon: "reward shaping",
-    level: "learning",
-    projects: ["NutriSync"],
-    category: "ai",
-  },
-  {
-    name: "OpenEnv",
-    descriptor: "Standardized observation/action spaces",
-    icon: "openenv",
-    level: "learning",
-    projects: ["NutriSync"],
-    category: "ai",
-  },
-
-  // ── 03: Product & Tooling (6 items) ──
-  {
-    name: "TypeScript",
-    descriptor: "Type contracts & client logic",
-    icon: "typescript",
-    level: "daily",
-    projects: ["AIVOA", "NutriSync"],
-    category: "tooling",
-  },
-  {
-    name: "JavaScript (ES6+)",
-    descriptor: "Modern DOM, async & promises",
-    icon: "javascript",
-    level: "daily",
-    projects: ["AIVOA", "CaloRupee"],
-    category: "tooling",
-  },
-  {
-    name: "React / Next.js",
-    descriptor: "Component architecture & state",
-    icon: "react",
-    level: "project",
-    projects: ["AIVOA"],
-    category: "tooling",
-  },
-  {
-    name: "Tailwind CSS",
-    descriptor: "Responsive utility design tokens",
-    icon: "tailwind css",
-    level: "project",
-    projects: ["AIVOA", "CaloRupee"],
-    category: "tooling",
-  },
-  {
-    name: "Docker",
-    descriptor: "Multi-service container setups",
-    icon: "docker",
-    level: "project",
-    projects: ["Everywhere"],
-    category: "tooling",
-  },
-  {
-    name: "Git, GitHub, Linux",
-    descriptor: "Version control & bash workflow",
-    icon: "git",
-    level: "daily",
-    projects: ["Everywhere"],
-    category: "tooling",
-  },
+export const skills = [
+  { area: "AI", tools: "Retrieval-augmented generation (RAG), LangGraph, reinforcement learning, OpenEnv and Gradio" },
+  { area: "Backend", tools: "Python, FastAPI, Node.js, PostgreSQL, Redis and WebSockets" },
+  { area: "Web and tooling", tools: "TypeScript, React, Docker, Git and GitHub Actions" },
 ];
